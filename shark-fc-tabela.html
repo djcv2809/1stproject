@@ -3,144 +3,129 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SHARK FC — Tabela de Times e Trocas</title>
+<title>SHARK FC · Trocas</title>
 <style>
   :root{
-    --bg:#0f1419; --panel:#182028; --panel2:#1f2a35; --line:#2b3947;
-    --txt:#e7edf3; --mut:#93a4b5; --ok:#36c26b; --warn:#f0b429; --danger:#e5484d;
-    --pick:#38bdf8;
+    --bg:#0c1f17; --bg2:#0f2a1f; --panel:#13241c; --panel2:#17301f; --line:#25473a;
+    --txt:#e9f2ec; --mut:#8fae9f; --accent:#9ae66e; --accent2:#4fd1a7;
+    --pick:#38e0b8; --warn:#f0c04a; --danger:#ff7a7a; --move:#4fb0ff;
   }
   *{box-sizing:border-box}
   body{
     margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    background:var(--bg); color:var(--txt); -webkit-text-size-adjust:100%;
+    background:radial-gradient(1200px 600px at 20% -10%,#123a2a,#0c1f17 60%); color:var(--txt);
+    -webkit-text-size-adjust:100%;
   }
-  header{
-    padding:14px 16px; border-bottom:1px solid var(--line);
-    display:flex; align-items:center; gap:12px; flex-wrap:wrap;
-    background:linear-gradient(180deg,#141b22,#0f1419);
-    position:sticky; top:0; z-index:40;
-  }
-  header h1{font-size:17px; margin:0; letter-spacing:.3px}
-  header .sub{color:var(--mut); font-size:12px}
-  .wrap{max-width:1200px; margin:0 auto; padding:16px}
-  .toolbar{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px}
+  .wrap{max-width:1200px; margin:0 auto; padding:18px 16px 60px}
+  .hero h1{font-size:26px; margin:0; letter-spacing:.5px}
+  .hero h1 b{color:var(--accent)}
+  .hero p{color:var(--mut); margin:4px 0 0; font-size:13.5px}
+
+  .toolbar{display:flex; gap:8px; flex-wrap:wrap; margin:16px 0 6px}
   button{
     font:inherit; cursor:pointer; border:1px solid var(--line); background:var(--panel2);
-    color:var(--txt); padding:8px 12px; border-radius:9px; font-size:13px;
+    color:var(--txt); padding:8px 13px; border-radius:10px; font-size:13px;
     transition:.12s; display:inline-flex; align-items:center; gap:6px;
   }
-  button:hover{border-color:#3a506b; background:#243140}
-  button.primary{background:#1f6feb; border-color:#1f6feb; color:#fff}
-  button.primary:hover{background:#2d7dfb}
+  button:hover{border-color:#3c6b56; background:#1d3a28}
+  button:disabled{opacity:.4; cursor:default}
+  button.primary{background:var(--accent); border-color:var(--accent); color:#09200f; font-weight:700}
+  button.primary:hover{background:#aef083}
   button.ghost{background:transparent}
   button.danger{color:#ffb4b4; border-color:#53282b}
   button.danger:hover{background:#2a1618}
+  .saveinfo{color:var(--mut); font-size:12px; margin:2px 0 14px}
+
+  .legend{display:flex; gap:14px; flex-wrap:wrap; color:var(--mut); font-size:12px; margin:0 0 14px}
+  .legend span{display:inline-flex; align-items:center; gap:5px}
 
   .grid{display:grid; grid-template-columns:repeat(4,1fr); gap:14px}
   @media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
-  @media(max-width:600px){.grid{grid-template-columns:1fr}}
+  @media(max-width:620px){.grid{grid-template-columns:1fr}}
 
   .time{
     background:var(--panel); border:1px solid var(--line); border-radius:14px; overflow:hidden;
     display:flex; flex-direction:column; min-height:120px;
   }
   .time.alvo{outline:2px dashed var(--pick); outline-offset:-3px}
-  .time.dragover{outline:2px solid var(--pick); outline-offset:-3px; background:#141f2b}
-  .thead{
-    padding:11px 12px; color:#fff; font-weight:700; display:flex; align-items:center; gap:8px;
-    position:relative;
-  }
+  .time.dragover{outline:2px solid var(--pick); outline-offset:-3px; background:#10261c}
+  .thead{padding:11px 12px; color:#fff; font-weight:700; display:flex; align-items:center; gap:8px}
+  .thead .emb{font-size:16px}
   .thead .nome{outline:none; flex:1; font-size:15px; letter-spacing:.3px}
   .thead .nome:focus{background:rgba(255,255,255,.18); border-radius:5px; padding:0 4px}
-  .thead .cont{
-    font-size:11px; font-weight:700; background:rgba(0,0,0,.28); color:#fff;
-    padding:2px 7px; border-radius:20px; white-space:nowrap;
-  }
-  .plist{list-style:none; margin:0; padding:7px; display:flex; flex-direction:column; gap:6px; flex:1}
-  .jog{
-    display:flex; align-items:center; gap:7px; background:var(--panel2);
-    border:1px solid var(--line); border-radius:9px; padding:7px 8px; cursor:grab;
-  }
-  .jog:active{cursor:grabbing}
-  .jog.pick{outline:2px solid var(--pick); background:#10222e}
-  .jog.cap{border-color:#5a4a1e; background:#241f10}
-  .jog .num{width:18px; text-align:center; color:var(--mut); font-size:11px; font-weight:700}
-  .jog .nm{flex:1; outline:none; font-size:13.5px; line-height:1.25}
-  .jog .nm:focus{background:#0d1620; border-radius:5px; padding:0 4px; box-shadow:0 0 0 1px var(--pick)}
-  .jog .cap-badge{font-size:11px}
-  .jog .tools{display:flex; gap:3px; opacity:.85}
-  .jog .tbtn{
-    border:none; background:transparent; color:var(--mut); padding:3px; border-radius:6px;
-    width:26px; height:26px; justify-content:center; font-size:13px;
-  }
-  .jog .tbtn:hover{background:#0d1620; color:var(--txt)}
-  .jog .tbtn.on{color:var(--warn)}
-  .tfoot{padding:8px; border-top:1px solid var(--line); display:flex; gap:6px}
-  .tfoot button{flex:1; justify-content:center; font-size:12px; padding:6px}
+  .thead .cont{font-size:11px; font-weight:700; background:rgba(0,0,0,.3); color:#fff; padding:2px 8px; border-radius:20px; white-space:nowrap}
+  .plist{list-style:none; margin:0; padding:7px; display:flex; flex-direction:column; gap:5px; flex:1}
 
-  .banner{
-    position:sticky; top:52px; z-index:35; margin:0 0 12px;
-    background:#0b2a3a; border:1px solid #16526e; color:#cbeafc;
-    border-radius:10px; padding:9px 12px; display:none; align-items:center; gap:10px; font-size:13px;
-  }
+  .jog{display:flex; align-items:center; gap:6px; background:var(--panel2); border:1px solid var(--line); border-radius:9px; padding:6px 7px; cursor:grab}
+  .jog:active{cursor:grabbing}
+  .jog.pick{outline:2px solid var(--pick); background:#0e2a22}
+  .pos{width:24px; height:24px; flex:none; display:inline-flex; align-items:center; justify-content:center; font-size:14px; border-radius:6px; cursor:pointer; background:#0d1f17}
+  .pos:hover{background:#0a2a1e}
+  .jog .nm{flex:1; min-width:0; outline:none; font-size:13.5px; line-height:1.25; word-break:break-word}
+  .jog .nm:focus{background:#0a1711; border-radius:5px; padding:0 4px; box-shadow:0 0 0 1px var(--pick)}
+  .cap-pill{font-size:10px; font-weight:800; color:#f0c04a; background:#2e2410; border:1px solid #574311; padding:1px 6px; border-radius:20px; white-space:nowrap}
+  .ori{font-size:10px; font-weight:700; color:#bfe0ff; background:#0c2740; border:1px solid #1d4a6e; padding:1px 6px; border-radius:20px; white-space:nowrap}
+  .tools{display:flex; gap:2px}
+  .tbtn{border:none; background:transparent; color:var(--mut); padding:3px; border-radius:6px; width:25px; height:25px; justify-content:center; font-size:13px}
+  .tbtn:hover{background:#0a1711; color:var(--txt)}
+  .tbtn.on{color:var(--warn)}
+  .tfoot{padding:7px 8px; border-top:1px solid var(--line)}
+  .tfoot button{width:100%; justify-content:center; font-size:12px; padding:6px; background:transparent}
+
+  .banner{position:sticky; top:8px; z-index:35; margin:0 0 12px; background:#06302a; border:1px solid #11675a; color:#bdf5e7; border-radius:10px; padding:9px 12px; display:none; align-items:center; gap:10px; font-size:13px}
   .banner.show{display:flex}
   .banner b{color:#fff}
   .banner button{margin-left:auto}
 
-  .modal-bg{
-    position:fixed; inset:0; background:rgba(0,0,0,.6); z-index:60;
-    display:none; align-items:center; justify-content:center; padding:16px;
-  }
+  .hist{margin-top:20px; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:14px 16px}
+  .hist h2{margin:0 0 10px; font-size:14px; display:flex; align-items:center; gap:8px}
+  .hist .vazio{color:var(--mut); font-size:13px}
+  .hist ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px}
+  .hist li{font-size:13px; display:flex; align-items:center; gap:8px; color:var(--txt)}
+  .hist .pl{font-weight:700}
+  .hist .ar{color:var(--move); font-weight:700}
+  .hist .de{color:var(--mut)}
+  .hist .hr{color:var(--mut); font-size:11px; margin-left:auto}
+
+  .modal-bg{position:fixed; inset:0; background:rgba(0,0,0,.65); z-index:60; display:none; align-items:center; justify-content:center; padding:16px}
   .modal-bg.show{display:flex}
-  .modal{
-    background:var(--panel); border:1px solid var(--line); border-radius:14px;
-    width:100%; max-width:560px; max-height:88vh; overflow:auto;
-  }
+  .modal{background:var(--panel); border:1px solid var(--line); border-radius:14px; width:100%; max-width:580px; max-height:88vh; overflow:auto}
   .modal h2{margin:0; padding:14px 16px; border-bottom:1px solid var(--line); font-size:15px}
-  .modal .body{padding:14px 16px}
-  .modal textarea{
-    width:100%; min-height:200px; background:#0c141c; color:var(--txt); border:1px solid var(--line);
-    border-radius:10px; padding:10px; font:13px/1.5 ui-monospace,Menlo,Consolas,monospace; resize:vertical;
-  }
+  .modal .mbody{padding:14px 16px}
+  .modal textarea{width:100%; min-height:220px; background:#07130d; color:var(--txt); border:1px solid var(--line); border-radius:10px; padding:10px; font:13px/1.5 ui-monospace,Menlo,Consolas,monospace; resize:vertical}
   .modal .mfoot{padding:12px 16px; border-top:1px solid var(--line); display:flex; gap:8px; justify-content:flex-end}
-  .hint{color:var(--mut); font-size:12px; line-height:1.55; margin:0 0 12px}
-  .hint b{color:var(--txt)}
-  .toast{
-    position:fixed; bottom:18px; left:50%; transform:translateX(-50%) translateY(20px);
-    background:#0d2a1a; border:1px solid #1f6b43; color:#b6f0cf; padding:10px 16px; border-radius:10px;
-    font-size:13px; opacity:0; transition:.25s; z-index:80; pointer-events:none;
-  }
-  .toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
-  details.help{margin-bottom:14px; background:var(--panel); border:1px solid var(--line); border-radius:10px}
+  .mhint{color:var(--mut); font-size:12px; margin:0 0 10px}
+
+  details.help{margin:14px 0 0; background:var(--panel); border:1px solid var(--line); border-radius:10px}
   details.help summary{cursor:pointer; padding:10px 12px; font-size:13px; color:var(--mut)}
-  details.help .hint{padding:0 12px 12px}
+  details.help .hint{padding:0 12px 12px; color:var(--mut); font-size:12.5px; line-height:1.6; margin:0}
+  details.help .hint b{color:var(--txt)}
+
+  .toast{position:fixed; bottom:18px; left:50%; transform:translateX(-50%) translateY(20px); background:#06301f; border:1px solid #1f7a4d; color:#b6f0cf; padding:10px 16px; border-radius:10px; font-size:13px; opacity:0; transition:.25s; z-index:80; pointer-events:none}
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body>
-<header>
-  <h1>⚽ SHARK FC</h1>
-  <span class="sub">Pelada — Society · tabela interativa de times e trocas</span>
-</header>
-
 <div class="wrap">
 
-  <details class="help">
-    <summary>Como usar (toque para abrir)</summary>
-    <p class="hint">
-      • <b>Mover jogador:</b> no computador, <b>arraste</b> o card para outro time. No celular, toque no botão <b>⇄</b> do jogador e depois toque no time de destino.<br>
-      • <b>Editar nome:</b> toque no nome do jogador (ou do time) e digite. Sai do campo para salvar.<br>
-      • <b>Capitão:</b> botão <b>🔥</b> marca/desmarca o capitão do time.<br>
-      • <b>➕ / ✕:</b> adiciona ou remove jogador.<br>
-      • <b>Tudo salva sozinho</b> no seu navegador. O botão <b>Proposta de troca</b> gera o texto das mudanças pra colar no WhatsApp.
-    </p>
-  </details>
+  <div class="hero">
+    <h1>SHARK FC · <b>Trocas</b></h1>
+    <p>Monte propostas entre capitães: arraste (PC) ou toque em ⇄ (celular) para passar um jogador de time.</p>
+  </div>
 
   <div class="toolbar">
     <button class="primary" id="btnProposta">📋 Proposta de troca</button>
-    <button id="btnCopiar">📄 Copiar quadro atual</button>
-    <button id="btnAdicionarTime" class="ghost">➕ Time</button>
-    <button class="danger" id="btnReset">↺ Voltar ao sorteio</button>
+    <button id="btnDesfazer">↶ Desfazer última troca</button>
+    <button id="btnCopiar">📄 Copiar elencos</button>
+    <button id="btnSalvar">💾 Salvar agora</button>
+    <button class="danger" id="btnReset">↺ Restaurar sorteio</button>
+    <button class="ghost" id="btnTime">➕ Time</button>
+  </div>
+  <div class="saveinfo">Tudo é salvo automaticamente neste navegador.</div>
+
+  <div class="legend">
+    <span>🛡️ Defesa</span><span>⚙️ Meio</span><span>⚔️ Ataque</span><span>👑 Capitão</span>
+    <span style="color:#bfe0ff">◂ veio de outro time</span>
   </div>
 
   <div class="banner" id="banner">
@@ -149,14 +134,30 @@
   </div>
 
   <div class="grid" id="grid"></div>
+
+  <div class="hist">
+    <h2>🔄 Histórico de trocas</h2>
+    <div id="histBox"></div>
+  </div>
+
+  <details class="help">
+    <summary>Como usar</summary>
+    <p class="hint">
+      • <b>Mover jogador:</b> no PC, arraste o card para outro time. No celular, toque no <b>⇄</b> e depois no time de destino.<br>
+      • <b>Posição:</b> toque no ícone à esquerda do nome para alternar 🛡️ Defesa → ⚙️ Meio → ⚔️ Ataque. A lista se reordena sozinha, agrupando por posição.<br>
+      • <b>Editar nome:</b> toque no nome (do jogador ou do time).<br>
+      • <b>👑 capitão</b>, <b>✕ remover</b>, <b>➕ Jogador</b> no rodapé de cada time.<br>
+      • Jogador fora do time do sorteio aparece com a etiqueta <b>◂ TIME</b> indicando de onde veio.<br>
+      • <b>Proposta de troca</b> gera o texto das mudanças (com setas) pronto pra enviar no grupo.
+    </p>
+  </details>
 </div>
 
-<!-- Modal -->
 <div class="modal-bg" id="modalBg">
   <div class="modal">
     <h2 id="modalTitle">Proposta de troca</h2>
-    <div class="body">
-      <p class="hint" id="modalHint"></p>
+    <div class="mbody">
+      <p class="mhint" id="modalHint"></p>
       <textarea id="modalText" readonly></textarea>
     </div>
     <div class="mfoot">
@@ -169,262 +170,276 @@
 <div class="toast" id="toast"></div>
 
 <script>
-const KEY = 'shark_fc_times_v2';
+const KEY = 'shark_fc_times_v3';
+const POS = {def:'🛡️', mei:'⚙️', ata:'⚔️'};
+const RANK = {def:0, mei:1, ata:2};
+const PROX = {def:'mei', mei:'ata', ata:'def'};
 
-// ---- Sorteio original (dos prints) ----
+// ---- Sorteio original (dos prints). pos = palpite inicial; ajuste clicando no ícone. ----
 const ORIGINAL = {times:[
-  {id:'penharol', nome:'PENHAROL', bg:'linear-gradient(90deg,#f2c200,#d9a400)', fg:'#1a1300', jogadores:[
-    {nome:'Alcides'},{nome:'Luciano Torres'},{nome:'Jorge (amigo Biel)'},{nome:'Valtemiro'},
-    {nome:'Adalberto'},{nome:'Guga'},{nome:'Lucas Kauan (Pé de Bolo)'},
-    {nome:'André F. (PATO)',cap:true},{nome:'Roberto'},{nome:'Diego Lima'}
+  {id:'penharol', nome:'PENHAROL', emb:'🟡', bg:'linear-gradient(90deg,#f2c200,#d9a400)', fg:'#1a1300', jogadores:[
+    {nome:'Alcides',pos:'def'},{nome:'Luciano Torres',pos:'def'},{nome:'Jorge (amigo Biel)',pos:'def'},
+    {nome:'Valtemiro',pos:'mei'},{nome:'Adalberto',pos:'mei'},{nome:'Guga',pos:'mei'},{nome:'Lucas Kauan (Pé de Bolo)',pos:'mei'},
+    {nome:'André F. (PATO)',pos:'ata',cap:true},{nome:'Roberto',pos:'ata'},{nome:'Diego Lima',pos:'ata'}
   ]},
-  {id:'river', nome:'RIVER', bg:'linear-gradient(90deg,#e4002b,#b40022)', fg:'#fff', jogadores:[
-    {nome:'Itamar'},{nome:'JR Martins'},{nome:'Erick'},{nome:'Eduardo Ipsep'},{nome:'Gabriel'},
-    {nome:'Betinho',cap:true},{nome:'Marquinho'},{nome:'Claudio'},{nome:'Eduardo (amigo Biel)'},{nome:'Marcão (SP)'}
+  {id:'river', nome:'RIVER', emb:'🔴', bg:'linear-gradient(90deg,#e4002b,#b40022)', fg:'#fff', jogadores:[
+    {nome:'Itamar',pos:'def'},{nome:'JR Martins',pos:'def'},{nome:'Erick',pos:'def'},
+    {nome:'Eduardo Ipsep',pos:'mei'},{nome:'Gabriel',pos:'mei'},{nome:'Betinho',pos:'mei',cap:true},{nome:'Marquinho',pos:'mei'},
+    {nome:'Claudio',pos:'ata'},{nome:'Eduardo (amigo Biel)',pos:'ata'},{nome:'Marcão (SP)',pos:'ata'}
   ]},
-  {id:'flamengo', nome:'FLAMENGO', bg:'linear-gradient(90deg,#1a1a1a,#3a1012)', fg:'#fff', jogadores:[
-    {nome:'Leandro Tozer'},{nome:'AECIO'},{nome:'Totti'},{nome:'Edimilson'},
-    {nome:'Fabinho',cap:true},{nome:'Airton'},{nome:'Danone'},{nome:'Alexandre'},
-    {nome:'Dudu (Edu)'},{nome:'Ricardo Grafite'}
+  {id:'flamengo', nome:'FLAMENGO', emb:'⚫', bg:'linear-gradient(90deg,#1a1a1a,#3a1012)', fg:'#fff', jogadores:[
+    {nome:'Leandro Tozer',pos:'def'},{nome:'AECIO',pos:'def'},{nome:'Totti',pos:'def'},
+    {nome:'Edimilson',pos:'mei'},{nome:'Fabinho',pos:'mei',cap:true},{nome:'Airton',pos:'mei'},{nome:'Danone',pos:'mei'},
+    {nome:'Alexandre',pos:'ata'},{nome:'Dudu (Edu)',pos:'ata'},{nome:'Ricardo Grafite',pos:'ata'}
   ]},
-  {id:'boca', nome:'BOCA JÚNIOR', bg:'linear-gradient(90deg,#0a3d91,#07306f)', fg:'#fff', jogadores:[
-    {nome:'Carlos'},{nome:'Alexandre Keka ✅'},{nome:'Diogo'},{nome:'Douglas',cap:true},
-    {nome:'Maranhão (Pedro)'},{nome:'Bahia'},{nome:'Nilson'},{nome:'Alex'},{nome:'Charles'},{nome:'Nunes'}
+  {id:'boca', nome:'BOCA JÚNIOR', emb:'🔵', bg:'linear-gradient(90deg,#0a3d91,#07306f)', fg:'#fff', jogadores:[
+    {nome:'Carlos',pos:'def'},{nome:'Alexandre Keka ✅',pos:'def'},{nome:'Diogo',pos:'def'},
+    {nome:'Douglas',pos:'mei',cap:true},{nome:'Maranhão (Pedro)',pos:'mei'},{nome:'Bahia',pos:'mei'},{nome:'Nilson',pos:'mei'},
+    {nome:'Alex',pos:'ata'},{nome:'Charles',pos:'ata'},{nome:'Nunes',pos:'ata'}
   ]}
-]};
+], moves:[]};
 
-const CORES_NOVO = [
-  {bg:'linear-gradient(90deg,#2e8b57,#1f5e3b)', fg:'#fff'},
-  {bg:'linear-gradient(90deg,#8e44ad,#5e2d75)', fg:'#fff'},
-  {bg:'linear-gradient(90deg,#e67e22,#b35e13)', fg:'#fff'},
-  {bg:'linear-gradient(90deg,#16a085,#0e6b58)', fg:'#fff'}
-];
+const CORES_NOVO=[{emb:'🟢',bg:'linear-gradient(90deg,#2e8b57,#1f5e3b)',fg:'#fff'},{emb:'🟣',bg:'linear-gradient(90deg,#8e44ad,#5e2d75)',fg:'#fff'}];
 
 const clone = o => JSON.parse(JSON.stringify(o));
 let DATA = carregar();
-let pick = null; // {timeId, idx}
+let pick = null;
 
 function carregar(){
-  try{const r = localStorage.getItem(KEY); if(r) return JSON.parse(r);}catch(e){}
-  return clone(ORIGINAL);
+  try{const r=localStorage.getItem(KEY); if(r){const d=JSON.parse(r); migrar(d); return d;}}catch(e){}
+  const d = clone(ORIGINAL); d.times.forEach(t=> t.jogadores.forEach(j=> j.ori=t.id)); return d;
+}
+function migrar(d){
+  if(!d.moves) d.moves=[];
+  d.times.forEach(t=> t.jogadores.forEach(j=>{ if(!j.pos) j.pos='mei'; if(!j.ori) j.ori=t.id; }));
 }
 function salvar(){ try{localStorage.setItem(KEY, JSON.stringify(DATA));}catch(e){} }
 function getTime(id){ return DATA.times.find(t=>t.id===id); }
+function nomeTime(id){ const t=getTime(id); if(t) return t.nome; const o=ORIGINAL.times.find(x=>x.id===id); return o?o.nome:id; }
 function uid(){ return 't'+Math.random().toString(36).slice(2,7); }
+function ordenar(t){ t.jogadores.sort((a,b)=> (RANK[a.pos]??1)-(RANK[b.pos]??1)); }
+function hora(){ const d=new Date(); return (''+d.getHours()).padStart(2,'0')+':'+(''+d.getMinutes()).padStart(2,'0'); }
 
 // ---------- Render ----------
 const grid = document.getElementById('grid');
 function render(){
   grid.innerHTML='';
   DATA.times.forEach(t=>{
-    const el = document.createElement('div');
-    el.className='time'; el.dataset.id=t.id;
+    ordenar(t);
+    const el=document.createElement('div'); el.className='time'; el.dataset.id=t.id;
     if(pick) el.classList.add('alvo');
 
-    const head = document.createElement('div');
+    const head=document.createElement('div');
     head.className='thead'; head.style.background=t.bg; head.style.color=t.fg;
-    head.innerHTML = `<span class="nome" contenteditable spellcheck="false"></span>
-      <span class="cont">${t.jogadores.length} jog.</span>`;
-    const nomeEl = head.querySelector('.nome');
-    nomeEl.textContent = t.nome;
-    nomeEl.addEventListener('blur', ()=>{ t.nome = nomeEl.textContent.trim()||t.nome; salvar(); });
-    nomeEl.addEventListener('keydown', e=>{ if(e.key==='Enter'){e.preventDefault(); nomeEl.blur();} });
+    head.innerHTML=`<span class="emb">${t.emb||'⚽'}</span><span class="nome" contenteditable spellcheck="false"></span><span class="cont">${t.jogadores.length} jog.</span>`;
+    const nomeEl=head.querySelector('.nome'); nomeEl.textContent=t.nome;
+    nomeEl.addEventListener('blur',()=>{ t.nome=nomeEl.textContent.trim()||t.nome; salvar(); });
+    nomeEl.addEventListener('keydown',e=>{ if(e.key==='Enter'){e.preventDefault(); nomeEl.blur();} });
     el.appendChild(head);
 
-    const ul = document.createElement('ul');
-    ul.className='plist';
+    const ul=document.createElement('ul'); ul.className='plist';
     t.jogadores.forEach((j,idx)=> ul.appendChild(cardJogador(t,j,idx)));
     el.appendChild(ul);
 
-    const foot = document.createElement('div');
-    foot.className='tfoot';
-    foot.innerHTML = `<button data-add>➕ Jogador</button>`;
-    foot.querySelector('[data-add]').addEventListener('click', ()=>{
-      t.jogadores.push({nome:'Novo jogador'}); salvar(); render();
-      // foca no novo nome
-      const last = grid.querySelector(`.time[data-id="${t.id}"] .plist .jog:last-child .nm`);
-      if(last){ last.focus(); document.getSelection().selectAllChildren(last); }
+    const foot=document.createElement('div'); foot.className='tfoot';
+    foot.innerHTML=`<button data-add>➕ Jogador</button>`;
+    foot.querySelector('[data-add]').addEventListener('click',()=>{
+      t.jogadores.push({nome:'Novo jogador',pos:'mei',ori:t.id}); salvar(); render();
     });
     el.appendChild(foot);
 
-    // drop zone (desktop drag)
-    el.addEventListener('dragover', e=>{ e.preventDefault(); el.classList.add('dragover'); });
-    el.addEventListener('dragleave', ()=> el.classList.remove('dragover'));
-    el.addEventListener('drop', e=>{
+    el.addEventListener('dragover',e=>{ e.preventDefault(); el.classList.add('dragover'); });
+    el.addEventListener('dragleave',()=> el.classList.remove('dragover'));
+    el.addEventListener('drop',e=>{
       e.preventDefault(); el.classList.remove('dragover');
-      const d = e.dataTransfer.getData('text/plain');
-      if(!d) return; const [fromId,fromIdx] = d.split('|');
-      mover(fromId, +fromIdx, t.id);
+      const d=e.dataTransfer.getData('text/plain'); if(!d) return;
+      const [fromId,fromIdx]=d.split('|'); mover(fromId,+fromIdx,t.id);
     });
-    // tap-to-move: clicar no time (fora de um card) solta o jogador escolhido
-    el.addEventListener('click', e=>{
+    el.addEventListener('click',e=>{
       if(!pick) return;
-      if(e.target.closest('.jog')) return;      // clique num card é tratado nele
-      if(e.target.closest('[contenteditable]')) return;
-      mover(pick.timeId, pick.idx, t.id);
+      if(e.target.closest('.jog')||e.target.closest('[contenteditable]')) return;
+      mover(pick.timeId,pick.idx,t.id);
     });
-
     grid.appendChild(el);
   });
+  renderHist();
+  document.getElementById('btnDesfazer').disabled = !DATA.moves.length;
 }
 
 function cardJogador(t,j,idx){
-  const li = document.createElement('li');
-  li.className='jog'+(j.cap?' cap':'')+(pick&&pick.timeId===t.id&&pick.idx===idx?' pick':'');
-  li.draggable = true;
-
-  li.innerHTML = `
-    <span class="num">${idx+1}</span>
-    ${j.cap?'<span class="cap-badge">🔥</span>':''}
+  const li=document.createElement('li');
+  li.className='jog'+(pick&&pick.timeId===t.id&&pick.idx===idx?' pick':'');
+  li.draggable=true;
+  const trocado = j.ori && j.ori!==t.id;
+  li.innerHTML=`
+    <span class="pos" title="Mudar posição">${POS[j.pos]||'⚙️'}</span>
     <span class="nm" contenteditable spellcheck="false"></span>
+    ${j.cap?'<span class="cap-pill">👑 CAPITÃO</span>':''}
+    ${trocado?`<span class="ori">◂ ${nomeTime(j.ori)}</span>`:''}
     <span class="tools">
-      <button class="tbtn mv" title="Mover para outro time">⇄</button>
-      <button class="tbtn cp ${j.cap?'on':''}" title="Capitão">🔥</button>
+      <button class="tbtn mv" title="Mover">⇄</button>
+      <button class="tbtn cp ${j.cap?'on':''}" title="Capitão">👑</button>
       <button class="tbtn rm" title="Remover">✕</button>
     </span>`;
 
-  const nm = li.querySelector('.nm');
-  nm.textContent = j.nome;
-  // evita que a edição de texto inicie um drag
-  nm.addEventListener('focus', ()=> li.draggable=false);
-  nm.addEventListener('blur', ()=>{ li.draggable=true; j.nome = nm.textContent.trim()||j.nome; salvar(); });
-  nm.addEventListener('keydown', e=>{ if(e.key==='Enter'){e.preventDefault(); nm.blur();} });
+  const nm=li.querySelector('.nm'); nm.textContent=j.nome;
+  nm.addEventListener('focus',()=> li.draggable=false);
+  nm.addEventListener('blur',()=>{ li.draggable=true; j.nome=nm.textContent.trim()||j.nome; salvar(); });
+  nm.addEventListener('keydown',e=>{ if(e.key==='Enter'){e.preventDefault(); nm.blur();} });
 
-  // desktop drag
-  li.addEventListener('dragstart', e=>{
-    e.dataTransfer.setData('text/plain', t.id+'|'+idx);
-    e.dataTransfer.effectAllowed='move';
+  li.querySelector('.pos').addEventListener('click',e=>{
+    e.stopPropagation(); j.pos=PROX[j.pos]||'mei'; salvar(); render();
   });
 
-  // tap-to-move (celular e desktop)
-  li.querySelector('.mv').addEventListener('click', e=>{
+  li.addEventListener('dragstart',e=>{ e.dataTransfer.setData('text/plain',t.id+'|'+idx); e.dataTransfer.effectAllowed='move'; });
+
+  li.querySelector('.mv').addEventListener('click',e=>{
     e.stopPropagation();
-    if(pick && pick.timeId===t.id && pick.idx===idx){ pick=null; }
-    else pick = {timeId:t.id, idx};
+    if(pick&&pick.timeId===t.id&&pick.idx===idx) pick=null; else pick={timeId:t.id,idx};
     atualizarBanner(); render();
   });
-  // se já há alguém escolhido e toco neste card, solto aqui
-  li.addEventListener('click', e=>{
+  li.addEventListener('click',e=>{
     if(!pick) return;
-    if(e.target.closest('.tbtn')||e.target.closest('.nm')) return;
-    if(pick.timeId===t.id && pick.idx===idx) return;
-    mover(pick.timeId, pick.idx, t.id);
+    if(e.target.closest('.tbtn')||e.target.closest('.nm')||e.target.closest('.pos')) return;
+    if(pick.timeId===t.id&&pick.idx===idx) return;
+    mover(pick.timeId,pick.idx,t.id);
   });
-
-  li.querySelector('.cp').addEventListener('click', e=>{
+  li.querySelector('.cp').addEventListener('click',e=>{
     e.stopPropagation();
     if(!j.cap){ t.jogadores.forEach(x=>x.cap=false); j.cap=true; } else j.cap=false;
     salvar(); render();
   });
-  li.querySelector('.rm').addEventListener('click', e=>{
+  li.querySelector('.rm').addEventListener('click',e=>{
     e.stopPropagation();
     if(confirm('Remover '+j.nome+'?')){ t.jogadores.splice(idx,1); if(pick){pick=null; atualizarBanner();} salvar(); render(); }
   });
-
   return li;
 }
 
-function mover(fromId, fromIdx, toId){
+function mover(fromId,fromIdx,toId){
   if(fromId===toId){ pick=null; atualizarBanner(); render(); return; }
-  const from = getTime(fromId), to = getTime(toId);
-  if(!from||!to) return;
-  const [j] = from.jogadores.splice(fromIdx,1);
-  if(!j) return;
-  if(j.cap) j.cap=false; // capitão só vale no time de origem; novo time define o seu
+  const from=getTime(fromId), to=getTime(toId); if(!from||!to) return;
+  const [j]=from.jogadores.splice(fromIdx,1); if(!j) return;
+  if(j.cap) j.cap=false;
   to.jogadores.push(j);
+  DATA.moves.push({nome:j.nome, de:fromId, para:toId, hora:hora()});
   pick=null; atualizarBanner(); salvar(); render();
   toast(j.nome+' → '+to.nome);
 }
 
-// ---------- Banner (tap-to-move) ----------
-const banner = document.getElementById('banner');
-function atualizarBanner(){
-  if(pick){
-    const t = getTime(pick.timeId);
-    document.getElementById('bannerNome').textContent = t.jogadores[pick.idx]?.nome || '—';
-    banner.classList.add('show');
-  } else banner.classList.remove('show');
+// ---------- Histórico ----------
+function renderHist(){
+  const box=document.getElementById('histBox');
+  if(!DATA.moves.length){ box.innerHTML='<div class="vazio">Nenhuma troca ainda. Arraste um jogador para começar.</div>'; return; }
+  const ul=document.createElement('ul');
+  DATA.moves.slice().reverse().forEach(m=>{
+    const li=document.createElement('li');
+    li.innerHTML=`<span class="pl">${escapar(m.nome)}</span><span class="de">${escapar(nomeTime(m.de))}</span><span class="ar">→</span><span class="de">${escapar(nomeTime(m.para))}</span><span class="hr">${m.hora||''}</span>`;
+    ul.appendChild(li);
+  });
+  box.innerHTML=''; box.appendChild(ul);
 }
-document.getElementById('bannerCancel').addEventListener('click', ()=>{ pick=null; atualizarBanner(); render(); });
+function escapar(s){ return (s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
 
-// ---------- Toolbar ----------
-document.getElementById('btnReset').addEventListener('click', ()=>{
-  if(confirm('Voltar ao sorteio original? Todas as trocas e edições serão perdidas.')){
-    DATA = clone(ORIGINAL); pick=null; atualizarBanner(); salvar(); render(); toast('Sorteio restaurado');
+// ---------- Botões ----------
+document.getElementById('btnDesfazer').addEventListener('click',()=>{
+  const m=DATA.moves.pop(); if(!m) return;
+  const to=getTime(m.para), from=getTime(m.de);
+  if(to&&from){
+    let i=-1; for(let k=to.jogadores.length-1;k>=0;k--){ if(to.jogadores[k].nome===m.nome){ i=k; break; } }
+    if(i>=0){ const [j]=to.jogadores.splice(i,1); from.jogadores.push(j); }
+  }
+  salvar(); render(); toast('Última troca desfeita');
+});
+document.getElementById('btnSalvar').addEventListener('click',()=>{ salvar(); toast('Salvo neste navegador'); });
+document.getElementById('btnReset').addEventListener('click',()=>{
+  if(confirm('Restaurar o sorteio original? Todas as trocas e edições serão perdidas.')){
+    DATA=clone(ORIGINAL); DATA.moves=[]; DATA.times.forEach(t=>t.jogadores.forEach(j=>j.ori=t.id));
+    pick=null; atualizarBanner(); salvar(); render(); toast('Sorteio restaurado');
   }
 });
-document.getElementById('btnAdicionarTime').addEventListener('click', ()=>{
-  const c = CORES_NOVO[DATA.times.length % CORES_NOVO.length];
-  DATA.times.push({id:uid(), nome:'NOVO TIME', bg:c.bg, fg:c.fg, jogadores:[]});
+document.getElementById('btnTime').addEventListener('click',()=>{
+  const c=CORES_NOVO[DATA.times.length%CORES_NOVO.length];
+  const id=uid(); DATA.times.push({id, nome:'NOVO TIME', emb:c.emb, bg:c.bg, fg:c.fg, jogadores:[]});
   salvar(); render();
 });
 
-function textoQuadro(){
+function textoElencos(){
   let s='⚽ SHARK FC — Times\n';
   DATA.times.forEach(t=>{
-    s+='\n'+t.nome+' — '+t.jogadores.length+' jogadores\n';
-    t.jogadores.forEach(j=> s+='• '+j.nome+(j.cap?' 🔥 CAPITÃO':'')+'\n');
+    ordenar(t);
+    s+='\n'+(t.emb||'')+' '+t.nome+' — '+t.jogadores.length+' jogadores\n';
+    t.jogadores.forEach(j=> s+=(POS[j.pos]||'•')+' '+j.nome+(j.cap?' 👑 CAPITÃO':'')+'\n');
   });
   return s.trim();
 }
-document.getElementById('btnCopiar').addEventListener('click', ()=> abrirModal('Quadro atual','Copie e cole no WhatsApp.', textoQuadro()));
+document.getElementById('btnCopiar').addEventListener('click',()=> abrirModal('Elencos atuais','Copie e cole no grupo do WhatsApp.', textoElencos()));
 
-// ---------- Proposta: diff vs sorteio original ----------
-document.getElementById('btnProposta').addEventListener('click', ()=>{
-  const origMap={}; ORIGINAL.times.forEach(t=> origMap[t.id]={nome:t.nome, set:new Set(t.jogadores.map(j=>j.nome))});
-  let blocos=[];
-  DATA.times.forEach(t=>{
-    const o = origMap[t.id];
-    const atual = new Set(t.jogadores.map(j=>j.nome));
-    let entra=[], sai=[];
-    if(o){
-      atual.forEach(n=>{ if(!o.set.has(n)) entra.push(n); });
-      o.set.forEach(n=>{ if(!atual.has(n)) sai.push(n); });
-    } else {
-      entra = [...atual]; // time novo
-    }
-    if(entra.length||sai.length){
-      let b = t.nome+'\n';
-      entra.forEach(n=> b+='  ➕ Entra: '+n+'\n');
-      sai.forEach(n=> b+='  ➖ Sai: '+n+'\n');
-      blocos.push(b.trimEnd());
+// ---------- Proposta (diff vs sorteio) ----------
+document.getElementById('btnProposta').addEventListener('click',()=>{
+  const origTime={}; ORIGINAL.times.forEach(t=> t.jogadores.forEach(j=> origTime[j.nome]=t.id));
+  const atualTime={}; DATA.times.forEach(t=> t.jogadores.forEach(j=> atualTime[j.nome]=t.id));
+
+  // movimentos líquidos (resultado final vs sorteio)
+  const movidos=[];
+  DATA.times.forEach(t=> t.jogadores.forEach(j=>{
+    const o=origTime[j.nome];
+    if(o && o!==t.id) movidos.push({nome:j.nome, de:o, para:t.id});
+  }));
+
+  if(!movidos.length){ abrirModal('Proposta de troca','Nada mudou ainda.','Nenhuma troca em relação ao sorteio original.'); return; }
+
+  // pareia trocas entre os mesmos dois times → "A ⇄ B"
+  const pares=[], usados=new Set();
+  movidos.forEach((m,i)=>{
+    if(usados.has(i)) return;
+    const j=movidos.findIndex((x,k)=> k!==i && !usados.has(k) && x.de===m.para && x.para===m.de);
+    if(j>=0){ usados.add(i); usados.add(j);
+      pares.push(`${m.nome}  ⇄  ${movidos[j].nome}   (${nomeTime(m.de)} ↔ ${nomeTime(m.para)})`);
     }
   });
-  let txt;
-  if(!blocos.length){
-    txt='Nenhuma troca em relação ao sorteio original ainda.';
-  } else {
-    txt='📋 PROPOSTA DE TROCAS (vs. sorteio)\n\n'+blocos.join('\n\n');
-  }
-  abrirModal('Proposta de troca','Mudanças em relação ao sorteio original — pronto pra enviar aos capitães.', txt);
+  const soltos=movidos.filter((_,i)=>!usados.has(i)).map(m=> `${m.nome}:  ${nomeTime(m.de)}  →  ${nomeTime(m.para)}`);
+
+  let s='📋 PROPOSTA DE TROCAS — SHARK FC\n';
+  if(pares.length){ s+='\n🔁 Trocas (jogador por jogador):\n'; pares.forEach(p=> s+='  '+p+'\n'); }
+  if(soltos.length){ s+='\n➡️ Movimentações avulsas:\n'; soltos.forEach(p=> s+='  '+p+'\n'); }
+
+  // detalhe por time
+  s+='\n— Como fica cada time —\n';
+  DATA.times.forEach(t=>{
+    const entra=t.jogadores.filter(j=> origTime[j.nome] && origTime[j.nome]!==t.id).map(j=> `    ➕ ${j.nome} (de ${nomeTime(origTime[j.nome])})`);
+    const sai=ORIGINAL.times.find(x=>x.id===t.id);
+    let saiList=[];
+    if(sai) saiList=sai.jogadores.filter(j=> atualTime[j.nome] && atualTime[j.nome]!==t.id).map(j=> `    ➖ ${j.nome} (→ ${nomeTime(atualTime[j.nome])})`);
+    if(entra.length||saiList.length){ s+='\n'+(t.emb||'')+' '+t.nome+'\n'+entra.concat(saiList).join('\n')+'\n'; }
+  });
+  abrirModal('Proposta de troca','Mudanças vs. sorteio — com setas, pronto pros capitães.', s.trim());
 });
+
+// ---------- Banner ----------
+const banner=document.getElementById('banner');
+function atualizarBanner(){
+  if(pick){ const t=getTime(pick.timeId); document.getElementById('bannerNome').textContent=t&&t.jogadores[pick.idx]?t.jogadores[pick.idx].nome:'—'; banner.classList.add('show'); }
+  else banner.classList.remove('show');
+}
+document.getElementById('bannerCancel').addEventListener('click',()=>{ pick=null; atualizarBanner(); render(); });
 
 // ---------- Modal ----------
 const modalBg=document.getElementById('modalBg');
-function abrirModal(titulo,hint,texto){
-  document.getElementById('modalTitle').textContent=titulo;
-  document.getElementById('modalHint').textContent=hint;
-  document.getElementById('modalText').value=texto;
-  modalBg.classList.add('show');
-}
-document.getElementById('modalClose').addEventListener('click', ()=> modalBg.classList.remove('show'));
-modalBg.addEventListener('click', e=>{ if(e.target===modalBg) modalBg.classList.remove('show'); });
-document.getElementById('modalCopy').addEventListener('click', async ()=>{
+function abrirModal(t,h,txt){ document.getElementById('modalTitle').textContent=t; document.getElementById('modalHint').textContent=h; document.getElementById('modalText').value=txt; modalBg.classList.add('show'); }
+document.getElementById('modalClose').addEventListener('click',()=> modalBg.classList.remove('show'));
+modalBg.addEventListener('click',e=>{ if(e.target===modalBg) modalBg.classList.remove('show'); });
+document.getElementById('modalCopy').addEventListener('click',async()=>{
   const txt=document.getElementById('modalText').value;
   try{ await navigator.clipboard.writeText(txt); toast('Copiado!'); }
-  catch(e){
-    const ta=document.getElementById('modalText'); ta.removeAttribute('readonly'); ta.select();
+  catch(e){ const ta=document.getElementById('modalText'); ta.removeAttribute('readonly'); ta.select();
     try{document.execCommand('copy'); toast('Copiado!');}catch(_){toast('Selecione e copie manualmente');}
-    ta.setAttribute('readonly','');
-  }
+    ta.setAttribute('readonly',''); }
 });
 
 // ---------- Toast ----------
 let toastT;
-function toast(msg){
-  const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
-  clearTimeout(toastT); toastT=setTimeout(()=> el.classList.remove('show'), 1800);
-}
+function toast(m){ const el=document.getElementById('toast'); el.textContent=m; el.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=> el.classList.remove('show'),1800); }
 
 render();
 </script>
