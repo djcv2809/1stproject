@@ -56,17 +56,18 @@
   .thead .cont{font-size:11px; font-weight:700; background:rgba(0,0,0,.3); color:#fff; padding:2px 8px; border-radius:20px; white-space:nowrap}
   .plist{list-style:none; margin:0; padding:7px; display:flex; flex-direction:column; gap:5px; flex:1}
 
-  .jog{display:flex; align-items:center; gap:6px; background:var(--panel2); border:1px solid var(--line); border-radius:9px; padding:6px 7px; cursor:grab}
+  .jog{display:flex; align-items:center; gap:6px; background:var(--panel2); border:1px solid var(--line); border-radius:9px; padding:6px 7px; cursor:grab; user-select:none}
   .jog:active{cursor:grabbing}
   .jog.pick{outline:2px solid var(--pick); background:#0e2a22}
+  .jog.editando{outline:1px solid var(--pick); background:#0e2a22; cursor:default}
   .pos{width:24px; height:24px; flex:none; display:inline-flex; align-items:center; justify-content:center; font-size:14px; border-radius:6px; cursor:pointer; background:#0d1f17}
   .pos:hover{background:#0a2a1e}
-  .jog .nm{flex:1; min-width:0; outline:none; font-size:13.5px; line-height:1.25; word-break:break-word}
-  .jog .nm:focus{background:#0a1711; border-radius:5px; padding:0 4px; box-shadow:0 0 0 1px var(--pick)}
+  .jog .nm{flex:1; min-width:0; font-size:13.5px; line-height:1.25; word-break:break-word}
+  .edit-nm{flex:1; min-width:0; background:#07130d; color:var(--txt); border:1px solid var(--line); border-radius:6px; padding:4px 6px; font:inherit; font-size:13.5px}
   .cap-pill{font-size:10px; font-weight:800; color:#f0c04a; background:#2e2410; border:1px solid #574311; padding:1px 6px; border-radius:20px; white-space:nowrap}
   .ori{font-size:10px; font-weight:700; color:#bfe0ff; background:#0c2740; border:1px solid #1d4a6e; padding:1px 6px; border-radius:20px; white-space:nowrap}
   .tools{display:flex; gap:2px}
-  .tbtn{border:none; background:transparent; color:var(--mut); padding:3px; border-radius:6px; width:25px; height:25px; justify-content:center; font-size:13px}
+  .tbtn{border:none; background:transparent; color:var(--mut); padding:3px; border-radius:6px; width:25px; height:25px; display:inline-flex; align-items:center; justify-content:center; font-size:13px; cursor:pointer}
   .tbtn:hover{background:#0a1711; color:var(--txt)}
   .tbtn.on{color:var(--warn)}
   .tfoot{padding:7px 8px; border-top:1px solid var(--line)}
@@ -80,11 +81,11 @@
   .hist{margin-top:20px; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:14px 16px}
   .hist h2{margin:0 0 10px; font-size:14px; display:flex; align-items:center; gap:8px}
   .hist .vazio{color:var(--mut); font-size:13px}
-  .hist ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px}
-  .hist li{font-size:13px; display:flex; align-items:center; gap:8px; color:var(--txt)}
-  .hist .pl{font-weight:700}
-  .hist .ar{color:var(--move); font-weight:700}
-  .hist .de{color:var(--mut)}
+  .hist ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:7px}
+  .hist li{font-size:13px; display:flex; align-items:center; gap:7px; color:var(--txt); flex-wrap:wrap}
+  .hist b{font-weight:700}
+  .hist .ar{color:var(--move); font-weight:800}
+  .hist .de{color:var(--mut); font-size:12px}
   .hist .hr{color:var(--mut); font-size:11px; margin-left:auto}
 
   .modal-bg{position:fixed; inset:0; background:rgba(0,0,0,.65); z-index:60; display:none; align-items:center; justify-content:center; padding:16px}
@@ -110,7 +111,7 @@
 
   <div class="hero">
     <h1>SHARK FC · <b>Trocas</b></h1>
-    <p>Monte propostas entre capitães: arraste (PC) ou toque em ⇄ (celular) para passar um jogador de time.</p>
+    <p>Monte propostas entre capitães: arraste (PC) ou toque no jogador e depois no time de destino (celular).</p>
   </div>
 
   <div class="toolbar">
@@ -143,12 +144,12 @@
   <details class="help">
     <summary>Como usar</summary>
     <p class="hint">
-      • <b>Mover jogador:</b> no PC, arraste o card para outro time. No celular, toque no <b>⇄</b> e depois no time de destino.<br>
-      • <b>Posição:</b> toque no ícone à esquerda do nome para alternar 🛡️ Defesa → ⚙️ Meio → ⚔️ Ataque. A lista se reordena sozinha, agrupando por posição.<br>
-      • <b>Editar nome:</b> toque no nome (do jogador ou do time).<br>
-      • <b>👑 capitão</b>, <b>✕ remover</b>, <b>➕ Jogador</b> no rodapé de cada time.<br>
-      • Jogador fora do time do sorteio aparece com a etiqueta <b>◂ TIME</b> indicando de onde veio.<br>
-      • <b>Proposta de troca</b> gera o texto das mudanças (com setas) pronto pra enviar no grupo.
+      • <b>Mover jogador:</b> no PC, arraste o card para outro time. No celular, toque no jogador (a célula inteira) e depois no time de destino.<br>
+      • <b>Editar nome:</b> toque no botão <b>✏️</b> do jogador (fica separado do clique de mover).<br>
+      • <b>Posição:</b> toque no ícone à esquerda (🛡️ Defesa → ⚙️ Meio → ⚔️ Ataque). A lista se reordena agrupando por posição.<br>
+      • <b>Capitão:</b> dentro do ✏️, botão 👑. <b>✕</b> remove o jogador.<br>
+      • Quem saiu do time do sorteio aparece com a etiqueta <b>◂ TIME</b> (de onde veio).<br>
+      • O <b>Histórico</b> mostra o vínculo da troca (ex.: <i>Nilson BOCA JÚNIOR ⇄ Totti FLAMENGO</i>). <b>Proposta de troca</b> gera o texto pro grupo.
     </p>
   </details>
 </div>
@@ -184,7 +185,7 @@ const ORIGINAL = {times:[
   ]},
   {id:'river', nome:'RIVER', emb:'🔴', bg:'linear-gradient(90deg,#e4002b,#b40022)', fg:'#fff', jogadores:[
     {nome:'Itamar',pos:'def'},{nome:'JR Martins',pos:'def'},{nome:'Erick',pos:'def'},
-    {nome:'Eduardo Ipsep',pos:'mei'},{nome:'Gabriel',pos:'mei'},{nome:'Betinho',pos:'mei',cap:true},{nome:'Marquinho',pos:'mei'},
+    {nome:'Eduardo Ipsep',pos:'mei'},{nome:'Gabriel',pos:'mei'},{nome:'Betinho',pos:'mei'},{nome:'Marquinho',pos:'mei',cap:true},
     {nome:'Claudio',pos:'ata'},{nome:'Eduardo (amigo Biel)',pos:'ata'},{nome:'Marcão (SP)',pos:'ata'}
   ]},
   {id:'flamengo', nome:'FLAMENGO', emb:'⚫', bg:'linear-gradient(90deg,#1a1a1a,#3a1012)', fg:'#fff', jogadores:[
@@ -204,6 +205,7 @@ const CORES_NOVO=[{emb:'🟢',bg:'linear-gradient(90deg,#2e8b57,#1f5e3b)',fg:'#f
 const clone = o => JSON.parse(JSON.stringify(o));
 let DATA = carregar();
 let pick = null;
+let editTarget = null;
 
 function carregar(){
   try{const r=localStorage.getItem(KEY); if(r){const d=JSON.parse(r); migrar(d); return d;}}catch(e){}
@@ -212,6 +214,13 @@ function carregar(){
 function migrar(d){
   if(!d.moves) d.moves=[];
   d.times.forEach(t=> t.jogadores.forEach(j=>{ if(!j.pos) j.pos='mei'; if(!j.ori) j.ori=t.id; }));
+  // correção única: capitão do River passa a ser Marquinho
+  if(!d.capFix1){
+    const river = d.times.find(t=>t.id==='river');
+    const mar = river && river.jogadores.find(j=>j.nome==='Marquinho');
+    if(mar){ river.jogadores.forEach(j=>j.cap=false); mar.cap=true; }
+    d.capFix1 = true;
+  }
 }
 function salvar(){ try{localStorage.setItem(KEY, JSON.stringify(DATA));}catch(e){} }
 function getTime(id){ return DATA.times.find(t=>t.id===id); }
@@ -219,6 +228,25 @@ function nomeTime(id){ const t=getTime(id); if(t) return t.nome; const o=ORIGINA
 function uid(){ return 't'+Math.random().toString(36).slice(2,7); }
 function ordenar(t){ t.jogadores.sort((a,b)=> (RANK[a.pos]??1)-(RANK[b.pos]??1)); }
 function hora(){ const d=new Date(); return (''+d.getHours()).padStart(2,'0')+':'+(''+d.getMinutes()).padStart(2,'0'); }
+function escapar(s){ return (s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+
+// trocas líquidas vs. sorteio, já pareadas
+function calcularTrocas(){
+  const origTime={}, atualTime={};
+  ORIGINAL.times.forEach(t=> t.jogadores.forEach(j=> origTime[j.nome]=t.id));
+  DATA.times.forEach(t=> t.jogadores.forEach(j=> atualTime[j.nome]=t.id));
+  const movidos=[];
+  DATA.times.forEach(t=> t.jogadores.forEach(j=>{ const o=origTime[j.nome]; if(o&&o!==t.id) movidos.push({nome:j.nome, de:o, para:t.id}); }));
+  const pares=[], usados=new Set();
+  movidos.forEach((m,i)=>{
+    if(usados.has(i)) return;
+    const k=movidos.findIndex((x,n)=> n!==i && !usados.has(n) && x.de===m.para && x.para===m.de);
+    if(k>=0){ usados.add(i); usados.add(k); pares.push([m, movidos[k]]); }
+  });
+  const soltos=movidos.filter((_,i)=>!usados.has(i));
+  return {movidos, pares, soltos, origTime, atualTime};
+}
+function horaDe(nome,para){ for(let i=DATA.moves.length-1;i>=0;i--){ const m=DATA.moves[i]; if(m.nome===nome && m.para===para) return m.hora||''; } return ''; }
 
 // ---------- Render ----------
 const grid = document.getElementById('grid');
@@ -268,55 +296,65 @@ function render(){
 
 function cardJogador(t,j,idx){
   const li=document.createElement('li');
+  const trocado = j.ori && j.ori!==t.id;
+
+  // --- modo edição de nome (separado) ---
+  if(j===editTarget){
+    li.className='jog editando'; li.draggable=false;
+    li.innerHTML=`
+      <span class="pos" title="Mudar posição">${POS[j.pos]||'⚙️'}</span>
+      <input class="edit-nm" spellcheck="false">
+      <button class="tbtn capbtn ${j.cap?'on':''}" title="Capitão">👑</button>
+      <button class="tbtn done" title="Concluir">✓</button>`;
+    const inp=li.querySelector('.edit-nm'); inp.value=j.nome;
+    const fim=()=>{ j.nome=inp.value.trim()||j.nome; editTarget=null; salvar(); render(); };
+    inp.addEventListener('keydown',e=>{ if(e.key==='Enter'){e.preventDefault(); fim();} else if(e.key==='Escape'){ editTarget=null; render(); } });
+    li.addEventListener('click',e=> e.stopPropagation());
+    li.querySelector('.pos').addEventListener('click',e=>{ e.stopPropagation(); j.pos=PROX[j.pos]||'mei'; salvar(); render(); });
+    li.querySelector('.capbtn').addEventListener('click',e=>{
+      e.stopPropagation();
+      if(!j.cap){ t.jogadores.forEach(x=>x.cap=false); j.cap=true; } else j.cap=false;
+      salvar(); render();
+    });
+    li.querySelector('.done').addEventListener('click',e=>{ e.stopPropagation(); fim(); });
+    setTimeout(()=>{ inp.focus(); inp.select(); },0);
+    return li;
+  }
+
+  // --- modo normal: célula inteira move; nome não edita no clique ---
   li.className='jog'+(pick&&pick.timeId===t.id&&pick.idx===idx?' pick':'');
   li.draggable=true;
-  const trocado = j.ori && j.ori!==t.id;
   li.innerHTML=`
     <span class="pos" title="Mudar posição">${POS[j.pos]||'⚙️'}</span>
-    <span class="nm" contenteditable spellcheck="false"></span>
+    <span class="nm">${escapar(j.nome)}</span>
     ${j.cap?'<span class="cap-pill">👑 CAPITÃO</span>':''}
-    ${trocado?`<span class="ori">◂ ${nomeTime(j.ori)}</span>`:''}
+    ${trocado?`<span class="ori">◂ ${escapar(nomeTime(j.ori))}</span>`:''}
     <span class="tools">
-      <button class="tbtn mv" title="Mover">⇄</button>
-      <button class="tbtn cp ${j.cap?'on':''}" title="Capitão">👑</button>
+      <button class="tbtn ed" title="Editar nome">✏️</button>
       <button class="tbtn rm" title="Remover">✕</button>
     </span>`;
 
-  const nm=li.querySelector('.nm'); nm.textContent=j.nome;
-  nm.addEventListener('focus',()=> li.draggable=false);
-  nm.addEventListener('blur',()=>{ li.draggable=true; j.nome=nm.textContent.trim()||j.nome; salvar(); });
-  nm.addEventListener('keydown',e=>{ if(e.key==='Enter'){e.preventDefault(); nm.blur();} });
-
-  li.querySelector('.pos').addEventListener('click',e=>{
-    e.stopPropagation(); j.pos=PROX[j.pos]||'mei'; salvar(); render();
+  li.querySelector('.pos').addEventListener('click',e=>{ e.stopPropagation(); j.pos=PROX[j.pos]||'mei'; salvar(); render(); });
+  li.querySelector('.ed').addEventListener('click',e=>{ e.stopPropagation(); editTarget=j; render(); });
+  li.querySelector('.rm').addEventListener('click',e=>{
+    e.stopPropagation();
+    if(confirm('Remover '+j.nome+'?')){ t.jogadores.splice(idx,1); if(pick){pick=null; atualizarBanner();} salvar(); render(); }
   });
 
   li.addEventListener('dragstart',e=>{ e.dataTransfer.setData('text/plain',t.id+'|'+idx); e.dataTransfer.effectAllowed='move'; });
 
-  li.querySelector('.mv').addEventListener('click',e=>{
-    e.stopPropagation();
-    if(pick&&pick.timeId===t.id&&pick.idx===idx) pick=null; else pick={timeId:t.id,idx};
-    atualizarBanner(); render();
-  });
+  // clique na célula inteira: pega / solta
   li.addEventListener('click',e=>{
-    if(!pick) return;
-    if(e.target.closest('.tbtn')||e.target.closest('.nm')||e.target.closest('.pos')) return;
-    if(pick.timeId===t.id&&pick.idx===idx) return;
+    if(e.target.closest('.tbtn')||e.target.closest('.pos')) return;
+    if(!pick){ pick={timeId:t.id,idx}; atualizarBanner(); render(); return; }
+    if(pick.timeId===t.id && pick.idx===idx){ pick=null; atualizarBanner(); render(); return; }
     mover(pick.timeId,pick.idx,t.id);
-  });
-  li.querySelector('.cp').addEventListener('click',e=>{
-    e.stopPropagation();
-    if(!j.cap){ t.jogadores.forEach(x=>x.cap=false); j.cap=true; } else j.cap=false;
-    salvar(); render();
-  });
-  li.querySelector('.rm').addEventListener('click',e=>{
-    e.stopPropagation();
-    if(confirm('Remover '+j.nome+'?')){ t.jogadores.splice(idx,1); if(pick){pick=null; atualizarBanner();} salvar(); render(); }
   });
   return li;
 }
 
 function mover(fromId,fromIdx,toId){
+  editTarget=null;
   if(fromId===toId){ pick=null; atualizarBanner(); render(); return; }
   const from=getTime(fromId), to=getTime(toId); if(!from||!to) return;
   const [j]=from.jogadores.splice(fromIdx,1); if(!j) return;
@@ -327,19 +365,25 @@ function mover(fromId,fromIdx,toId){
   toast(j.nome+' → '+to.nome);
 }
 
-// ---------- Histórico ----------
+// ---------- Histórico (vínculo pareado) ----------
 function renderHist(){
   const box=document.getElementById('histBox');
-  if(!DATA.moves.length){ box.innerHTML='<div class="vazio">Nenhuma troca ainda. Arraste um jogador para começar.</div>'; return; }
+  const {movidos,pares,soltos}=calcularTrocas();
+  if(!movidos.length){ box.innerHTML='<div class="vazio">Nenhuma troca ainda. Arraste um jogador para começar.</div>'; return; }
   const ul=document.createElement('ul');
-  DATA.moves.slice().reverse().forEach(m=>{
+  pares.forEach(([a,b])=>{
+    const h=[horaDe(a.nome,a.para),horaDe(b.nome,b.para)].sort().pop()||'';
     const li=document.createElement('li');
-    li.innerHTML=`<span class="pl">${escapar(m.nome)}</span><span class="de">${escapar(nomeTime(m.de))}</span><span class="ar">→</span><span class="de">${escapar(nomeTime(m.para))}</span><span class="hr">${m.hora||''}</span>`;
+    li.innerHTML=`<b>${escapar(a.nome)}</b> <span class="de">${escapar(nomeTime(a.de))}</span> <span class="ar">⇄</span> <b>${escapar(b.nome)}</b> <span class="de">${escapar(nomeTime(b.de))}</span><span class="hr">${h}</span>`;
+    ul.appendChild(li);
+  });
+  soltos.forEach(m=>{
+    const li=document.createElement('li');
+    li.innerHTML=`<b>${escapar(m.nome)}</b> <span class="de">${escapar(nomeTime(m.de))}</span> <span class="ar">→</span> <span class="de">${escapar(nomeTime(m.para))}</span><span class="hr">${horaDe(m.nome,m.para)}</span>`;
     ul.appendChild(li);
   });
   box.innerHTML=''; box.appendChild(ul);
 }
-function escapar(s){ return (s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
 
 // ---------- Botões ----------
 document.getElementById('btnDesfazer').addEventListener('click',()=>{
@@ -349,18 +393,18 @@ document.getElementById('btnDesfazer').addEventListener('click',()=>{
     let i=-1; for(let k=to.jogadores.length-1;k>=0;k--){ if(to.jogadores[k].nome===m.nome){ i=k; break; } }
     if(i>=0){ const [j]=to.jogadores.splice(i,1); from.jogadores.push(j); }
   }
-  salvar(); render(); toast('Última troca desfeita');
+  editTarget=null; salvar(); render(); toast('Última troca desfeita');
 });
 document.getElementById('btnSalvar').addEventListener('click',()=>{ salvar(); toast('Salvo neste navegador'); });
 document.getElementById('btnReset').addEventListener('click',()=>{
   if(confirm('Restaurar o sorteio original? Todas as trocas e edições serão perdidas.')){
-    DATA=clone(ORIGINAL); DATA.moves=[]; DATA.times.forEach(t=>t.jogadores.forEach(j=>j.ori=t.id));
-    pick=null; atualizarBanner(); salvar(); render(); toast('Sorteio restaurado');
+    DATA=clone(ORIGINAL); DATA.moves=[]; DATA.capFix1=true; DATA.times.forEach(t=>t.jogadores.forEach(j=>j.ori=t.id));
+    pick=null; editTarget=null; atualizarBanner(); salvar(); render(); toast('Sorteio restaurado');
   }
 });
 document.getElementById('btnTime').addEventListener('click',()=>{
   const c=CORES_NOVO[DATA.times.length%CORES_NOVO.length];
-  const id=uid(); DATA.times.push({id, nome:'NOVO TIME', emb:c.emb, bg:c.bg, fg:c.fg, jogadores:[]});
+  DATA.times.push({id:uid(), nome:'NOVO TIME', emb:c.emb, bg:c.bg, fg:c.fg, jogadores:[]});
   salvar(); render();
 });
 
@@ -375,45 +419,21 @@ function textoElencos(){
 }
 document.getElementById('btnCopiar').addEventListener('click',()=> abrirModal('Elencos atuais','Copie e cole no grupo do WhatsApp.', textoElencos()));
 
-// ---------- Proposta (diff vs sorteio) ----------
+// ---------- Proposta ----------
 document.getElementById('btnProposta').addEventListener('click',()=>{
-  const origTime={}; ORIGINAL.times.forEach(t=> t.jogadores.forEach(j=> origTime[j.nome]=t.id));
-  const atualTime={}; DATA.times.forEach(t=> t.jogadores.forEach(j=> atualTime[j.nome]=t.id));
-
-  // movimentos líquidos (resultado final vs sorteio)
-  const movidos=[];
-  DATA.times.forEach(t=> t.jogadores.forEach(j=>{
-    const o=origTime[j.nome];
-    if(o && o!==t.id) movidos.push({nome:j.nome, de:o, para:t.id});
-  }));
-
+  const {movidos,pares,soltos,origTime,atualTime}=calcularTrocas();
   if(!movidos.length){ abrirModal('Proposta de troca','Nada mudou ainda.','Nenhuma troca em relação ao sorteio original.'); return; }
-
-  // pareia trocas entre os mesmos dois times → "A ⇄ B"
-  const pares=[], usados=new Set();
-  movidos.forEach((m,i)=>{
-    if(usados.has(i)) return;
-    const j=movidos.findIndex((x,k)=> k!==i && !usados.has(k) && x.de===m.para && x.para===m.de);
-    if(j>=0){ usados.add(i); usados.add(j);
-      pares.push(`${m.nome}  ⇄  ${movidos[j].nome}   (${nomeTime(m.de)} ↔ ${nomeTime(m.para)})`);
-    }
-  });
-  const soltos=movidos.filter((_,i)=>!usados.has(i)).map(m=> `${m.nome}:  ${nomeTime(m.de)}  →  ${nomeTime(m.para)}`);
-
   let s='📋 PROPOSTA DE TROCAS — SHARK FC\n';
-  if(pares.length){ s+='\n🔁 Trocas (jogador por jogador):\n'; pares.forEach(p=> s+='  '+p+'\n'); }
-  if(soltos.length){ s+='\n➡️ Movimentações avulsas:\n'; soltos.forEach(p=> s+='  '+p+'\n'); }
-
-  // detalhe por time
+  if(pares.length){ s+='\n🔁 Trocas (vínculo):\n'; pares.forEach(([a,b])=> s+=`  ${a.nome} ${nomeTime(a.de)}  ⇄  ${b.nome} ${nomeTime(b.de)}\n`); }
+  if(soltos.length){ s+='\n➡️ Movimentações avulsas:\n'; soltos.forEach(m=> s+=`  ${m.nome}: ${nomeTime(m.de)} → ${nomeTime(m.para)}\n`); }
   s+='\n— Como fica cada time —\n';
   DATA.times.forEach(t=>{
     const entra=t.jogadores.filter(j=> origTime[j.nome] && origTime[j.nome]!==t.id).map(j=> `    ➕ ${j.nome} (de ${nomeTime(origTime[j.nome])})`);
-    const sai=ORIGINAL.times.find(x=>x.id===t.id);
-    let saiList=[];
-    if(sai) saiList=sai.jogadores.filter(j=> atualTime[j.nome] && atualTime[j.nome]!==t.id).map(j=> `    ➖ ${j.nome} (→ ${nomeTime(atualTime[j.nome])})`);
-    if(entra.length||saiList.length){ s+='\n'+(t.emb||'')+' '+t.nome+'\n'+entra.concat(saiList).join('\n')+'\n'; }
+    const o=ORIGINAL.times.find(x=>x.id===t.id);
+    const sai=o? o.jogadores.filter(j=> atualTime[j.nome] && atualTime[j.nome]!==t.id).map(j=> `    ➖ ${j.nome} (→ ${nomeTime(atualTime[j.nome])})`) : [];
+    if(entra.length||sai.length){ s+='\n'+(t.emb||'')+' '+t.nome+'\n'+entra.concat(sai).join('\n')+'\n'; }
   });
-  abrirModal('Proposta de troca','Mudanças vs. sorteio — com setas, pronto pros capitães.', s.trim());
+  abrirModal('Proposta de troca','Mudanças vs. sorteio — vínculo da troca, pronto pros capitães.', s.trim());
 });
 
 // ---------- Banner ----------
